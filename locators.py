@@ -16,17 +16,21 @@ class OrderPageLocators:
     PHONE_INPUT = (By.XPATH, "//input[@placeholder = '* Телефон: на него позвонит курьер']")
     NEXT_BUTTON = (By.XPATH, "//button[text()='Далее']")
     HEAD_FORM = (By.XPATH, "//div[contains(@class, 'Order_Header__BZXOb')]")
-    
+    PAGE_HEADING = (By.XPATH, "//div[contains(@class,'Order_Header__BZXFe')]")
+                    
  # Подсказка в выпадающем списке станций метро (value: название станции)
     METRO_SUGGESTION = (By.XPATH, "//div[contains(@class, 'Order_Metro')]//li[contains(., '{value}')]")
   #  STATION_CHOICE = (By.XPATH, "//button[contains(@class, 'Order_SelectOption')][.//div[normalize-space()='Красные Ворота']]")
+    METRO_SUGGESTIONS_LIST = (By.XPATH, "//ul[contains(@class, 'select-search__options')]")
 
 
     # Второй шаг формы: «Про аренду»
     RENT_DATE_INPUT = (By.XPATH, "//input[@placeholder='* Когда привезти самокат']")
+    #day_locator = (By.XPATH, f"//div[contains(@class,'react-datepicker')]//div[@aria-label='{day}-{month}-{year}']")
     RENT_PERIOD_FIELD = (By.XPATH, "//div[contains(@class, 'Dropdown-root')]")  # выпадающий список срока
+
     RENT_PERIOD_OPTION = (By.XPATH, "//div[@role='option' and text()='{period}']")
-    COLOR_CHECKBOX = (By.XPATH, "//label[contains(., '{color}')]")
+    COLOR_CHECKBOX = (By.XPATH, "//div[contains(@class,'Checkbox_Label') and normalize-space(text())='{color}']",)
     COMMENT_INPUT = (By.XPATH, "//input[@placeholder='Комментарий для курьера']")
     ORDER_BUTTON = (By.XPATH, "//div[contains(@class, 'Order_Modal')]//button[text()='Заказать' and not(@disabled)]")
 

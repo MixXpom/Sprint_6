@@ -49,9 +49,17 @@ class OrderPage:
     # Шаг 2: «Про аренду»
 
     def fill_rent_date(self, value, wait):
-        field = wait.until(EC.visibility_of_element_located(OrderPageLocators.RENT_DATE_INPUT))
+        field = wait.until(EC.element_to_be_clickable(OrderPageLocators.RENT_DATE_INPUT))
+        field.clear()
         field.send_keys(value)
 
+        # Даём календарю открыться и «усесться» после рендера
+        time.sleep(0.3)
+
+        # Закрываем календарь: без этого он перекрывает dropdown «Срок аренды»,
+        # и следующий клик падает с element click intercepted
+        field.send_keys(Keys.ESCAPE)
+        
     def select_rent_period(self, period, wait):
         wait.until(EC.element_to_be_clickable(OrderPageLocators.RENT_PERIOD_FIELD)).click()
         option = (
