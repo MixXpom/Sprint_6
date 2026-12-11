@@ -4,7 +4,7 @@ from selenium.webdriver.common.by import By
 from selenium.common.exceptions import TimeoutException
 
 from urls import URL_MAIN
-from locators import MainPageLocators, FaqPageLocators
+from locators import FaqPageLocators
 
 
 # Класс главной страницы и раздела «Вопросы о важном»
@@ -18,17 +18,9 @@ class ImportantQuestionPage:
     def open(self):
         self.driver.get(self.URL)
 
-    # нажимаем на кнопку «Куки»
-    def accept_cookies(self, wait):
-        """Закрывает баннер куки, если он показан."""
-        try:
-            wait.until(EC.element_to_be_clickable(MainPageLocators.COOKIE_BUTTON)).click()
-        except TimeoutException:
-            pass  # баннера нет — ничего не делаем
-
-    # ожидаем появления раздела «Вопросы о важном»
+        # ожидаем появления раздела «Вопросы о важном»
     def wait_for_faq(self, wait):
-        wait.until(EC.visibility_of_element_located(MainPageLocators.FAQ_HEADING))
+        wait.until(EC.visibility_of_element_located(FaqPageLocators.FAQ_HEADING))
 
     def scroll_to_element(self, block_question):
         """Скроллит страницу так, чтобы элемент оказался по центру окна."""
@@ -45,7 +37,7 @@ class ImportantQuestionPage:
 
     def click_question(self, index, wait):
         """Кликает по стрелочке вопроса с порядковым номером index (0–7)."""
-        self.scroll_to_element(MainPageLocators.FAQ_HEADING)
+        self.scroll_to_element(FaqPageLocators.FAQ_HEADING)
         locator = (
             FaqPageLocators.QUESTION_BUTTON[0],
             FaqPageLocators.QUESTION_BUTTON[1].format(index=index),

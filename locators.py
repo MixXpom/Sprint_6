@@ -1,11 +1,8 @@
 from selenium.webdriver.common.by import By
 
 class FaqPageLocators: 
-
-    button_kuki = (By.XPATH, "//button[@class='App_CookieButton__3cvqF' and text()='да все привыкли']")
-        
         # создай локатор для поля опросов и ответов
-    FAQ_HEADING = [By.CLASS_NAME, 'Home_SubHeader__zwi_E']
+    FAQ_HEADING = (By.XPATH, "//div[@class='Home_SubHeader__zwi_E' and text()='Вопросы о важном']")
     BUTTON_QUESTION_ = (By.ID, "accordion__heading-{index}")
     TEXT_ANSWER = (By.ID, "accordion__panel-{index}")
      
@@ -50,3 +47,4 @@ class MainPageLocators:
 #button_quetion_6 = (By.XPATH, "//div[@id='accordion__heading-5' and text()='Вы привозите зарядку вместе с самокатом?']")
 #button_quetion_7 = (By.XPATH, "//div[@id='accordion__heading-6' and text()='Можно ли отменить заказ?']")
 #button_quetion_8 = (By.XPATH, "//div[@id='accordion__heading-7' and text()='Я жизу за МКАДом, привезёте?']")
+#button_kuki = (By.XPATH, "//button[@class='App_CookieButton__3cvqF' and text()='да все привыкли']")

@@ -2,16 +2,29 @@ import allure
 
 from data.important_quetion_data import QUESTIONS, EXPECTED_ANSWERS
 from pages.page_main_and_important_quetion import ImportantQuestionPage
-
+from locators import FaqPageLocators
 
 class TestFAQTekst:
+
+
+    
+    @allure.title("FAQ: заголовок раздела отображается после прокрутки")
+    def test_faq_heading_visible(self, driver, wait):
+        faq_page = ImportantQuestionPage(driver)
+        faq_page.open()
+
+        faq_page.scroll_to_element(FaqPageLocators.FAQ_HEADING)
+        visible = faq_page.is_element_visible_in_viewport(FaqPageLocators.FAQ_HEADING, wait)
+
+        assert visible, "Заголовок «Вопросы о важном» не отображается после прокрутки"
 
     @allure.title("FAQ: вопрос «{}» открывает свой ответ".format(QUESTIONS[0]))
     def test_faq_question_cost(self, driver, wait):
         faq_page = ImportantQuestionPage(driver)
         faq_page.open()
         faq_page.wait_for_faq(wait)
-
+        faq_page.scroll_to_element(FaqPageLocators.FAQ_HEADING)
+        visible = faq_page.is_element_visible_in_viewport(FaqPageLocators.FAQ_HEADING, wait)
         faq_page.click_question(0, wait)
         answer = faq_page.get_answer_text(0, wait)
 
@@ -26,7 +39,8 @@ class TestFAQTekst:
         faq_page = ImportantQuestionPage(driver)
         faq_page.open()
         faq_page.wait_for_faq(wait)
-
+        faq_page.scroll_to_element(FaqPageLocators.FAQ_HEADING)
+        visible = faq_page.is_element_visible_in_viewport(FaqPageLocators.FAQ_HEADING, wait)
         faq_page.click_question(1, wait)
         answer = faq_page.get_answer_text(1, wait)
 
@@ -41,7 +55,8 @@ class TestFAQTekst:
         faq_page = ImportantQuestionPage(driver)
         faq_page.open()
         faq_page.wait_for_faq(wait)
-
+        faq_page.scroll_to_element(FaqPageLocators.FAQ_HEADING)
+        visible = faq_page.is_element_visible_in_viewport(FaqPageLocators.FAQ_HEADING, wait)
         faq_page.click_question(2, wait)
         answer = faq_page.get_answer_text(2, wait)
 
