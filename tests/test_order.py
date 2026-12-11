@@ -2,9 +2,9 @@ import allure
 import pytest
 from selenium.webdriver.support import expected_conditions as EC
 
-from data.user_data import USER_DATA_SET_1, USER_DATA_SET_2
+from data.user_data import USERS
 from data.order_data import RENT_DATE, RENT_PERIOD, SCOOTER_COLOR, COMMENT
-from pages.page_button_order import MainPage
+from pages.page_main import MainPage
 from pages.page_order import OrderPage
 
 
@@ -17,7 +17,7 @@ class TestOrderFlow:
     @pytest.mark.parametrize("entry_point", ENTRY_POINTS, ids=["верхняя кнопка", "нижняя кнопка"])
     @pytest.mark.parametrize(
         "name, surname, address, metro, phone",
-        [USER_DATA_SET_1, USER_DATA_SET_2],
+        USERS,
         ids=["Анна Петрова", "Дмитрий Соколов"],
     )
     def test_order_created_full_flow(self, driver, wait, entry_point, name, surname, address, metro, phone):
@@ -51,17 +51,19 @@ class TestOrderFlow:
         )
 
         # Проверка 2: логотип «Самоката» ведёт на главную страницу
-        order_page.click_samokat_logo_via(main_page, wait)
-        wait.until(EC.url_to_be(MainPage.URL)), (
+        main_page.click_samokat_logo(wait)
+        assert wait.until(EC.url_to_be(MainPage.URL)), (
             "Клик по логотипу «Самоката» не вернул на главную страницу"
         )
 
         # Проверка 3: логотип Яндекса открывает Дзен в новом окне
         original_window = driver.current_window_handle
         main_page.click_yandex_logo(wait)
-        new_window = [w for w in driver.window_handles if w != original_window][0]
+
+        wait.until(lambda d: len(d.window_handles) > 1)
+        new_window = next(w for w in driver.window_handles if w != original_window)
         driver.switch_to.window(new_window)
-        wait.until(EC.url_contains("dzen")), (
-            "После клика по логотипу Яндекса в новом окне не открылась главная Дзена"
+
+        assert wait.until(EC.url_contains("dzen")), (
+            "После клика по логотипу Яндекса в новом окне не открылась страница Дзена"
         )
-        

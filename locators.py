@@ -18,7 +18,9 @@ class OrderPageLocators:
 
  # Подсказка в выпадающем списке станций метро (value: название станции)
     METRO_SUGGESTION = (By.XPATH, "//div[contains(@class, 'Order_Metro')]//li[contains(., '{value}')]")
-    
+  #  STATION_CHOICE = (By.XPATH, "//button[contains(@class, 'Order_SelectOption')][.//div[normalize-space()='Красные Ворота']]")
+
+
     # Второй шаг формы: «Про аренду»
     RENT_DATE_INPUT = (By.XPATH, "//input[@placeholder='* Когда привезти самокат']")
     RENT_PERIOD_FIELD = (By.XPATH, "//div[contains(@class, 'Dropdown-root')]")  # выпадающий список срока
