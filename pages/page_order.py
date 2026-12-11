@@ -1,11 +1,18 @@
+import allure
 from selenium.webdriver.support import expected_conditions as EC
 from locators import OrderPageLocators
+from urls import URL_ORDER
 
 
 class OrderPage:
-
+    URL = URL_ORDER
+    
     def __init__(self, driver):
         self.driver = driver
+
+    @allure.step("Открыть страницу заказов")
+    def open(self):
+            self.driver.get(self.URL)
 
     # Шаг 1: «Для кого самокат»
 
@@ -23,7 +30,7 @@ class OrderPage:
 
     def select_metro(self, value, wait):
         """Вводит станцию и выбирает её из выпадающего списка подсказок."""
-        field = wait.until(EC.element_to_be_clickable(OrderPageLocators.METRO_INPUT))
+        field = wait.until(EC.element_to_be_clickable(OrderPageLocators.STATION_INPUT))
         field.send_keys(value)
         suggestion = (
             OrderPageLocators.METRO_SUGGESTION[0],

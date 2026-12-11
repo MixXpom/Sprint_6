@@ -15,18 +15,28 @@ class MainPage:
     def open(self):
         self.driver.get(self.URL)
 
-    @allure.step("Клик по кнопке «Заказать» в точке входа {entry_point}")
-    def click_order_button(self, entry_point, wait):
-        if entry_point == "top":
-            locator = MainPageLocators.BLOCK_HEADER_ORDER
-        else:
-            locator = MainPageLocators.BUTTON_ORDER
-
+     #Клик только по верхней кнопке 
+    @allure.step("Клик по кнопке «Заказать» в шапке (верх страницы)")
+    def click_order_button_top(self, wait):
+        locator = MainPageLocators.BLOCK_HEADER_ORDER
         button = wait.until(EC.element_to_be_clickable(locator))
-        self.driver.execute_script(
-            "arguments[0].scrollIntoView({block: 'center'});", button
-        )
         button.click()
+
+    #Клик только по кнопке в середине страницы
+    @allure.step("Клик по кнопке «Заказать» в середине страницы")
+    def click_order_button_middle(self, wait):
+        locator = MainPageLocators.BUTTON_ORDER
+        button = wait.until(EC.element_to_be_clickable(locator))
+        
+        self._scroll_to_center(button)
+        button.click()
+
+    # Вспомогательный метод прокрутки 
+    def _scroll_to_center(self, element):
+        """Внутренняя утилита для прокрутки элемента в центр экрана."""
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});", element
+        )
 
     @allure.step("Клик по логотипу «Самокат»")
     def click_samokat_logo(self, wait):

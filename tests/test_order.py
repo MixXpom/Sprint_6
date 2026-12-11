@@ -4,29 +4,28 @@ from selenium.webdriver.support import expected_conditions as EC
 
 from data.user_data import USERS
 from data.order_data import RENT_DATE, RENT_PERIOD, SCOOTER_COLOR, COMMENT
-from pages.page_main import MainPage
+from pages.page_button_order import MainPage
 from pages.page_order import OrderPage
-
+from locators import OrderPageLocators
 
 ENTRY_POINTS = ["top", "bottom"]
 
 
 class TestOrderFlow:
 
-    @allure.title("Позитивный флоу заказа: вход через кнопку «Заказать» ({entry_point}), пользователь {name} {surname}")
-    @pytest.mark.parametrize("entry_point", ENTRY_POINTS, ids=["верхняя кнопка", "нижняя кнопка"])
+    @allure.title("Позитивный флоу заказа: вход через кнопку «Заказать» сверху, пользователь {name} {surname}")
     @pytest.mark.parametrize(
         "name, surname, address, metro, phone",
         USERS,
         ids=["Анна Петрова", "Дмитрий Соколов"],
     )
-    def test_order_created_full_flow(self, driver, wait, entry_point, name, surname, address, metro, phone):
+    def test_order_created_full_flow_top_button(self, driver, wait, name, surname, address, metro, phone):
         main_page = MainPage(driver)
         order_page = OrderPage(driver)
 
-        # Точка входа: кнопка «Заказать» сверху или снизу главной
+        # Точка входа: кнопка «Заказать» сверху
         main_page.open()
-        main_page.click_order_button(entry_point, wait)
+        main_page.click_order_button_top(wait)
 
         # Шаг 1: «Для кого самокат»
         order_page.fill_name(name)
@@ -46,17 +45,24 @@ class TestOrderFlow:
 
         # Проверка 1: всплывающее окно об успешном создании заказа
         assert order_page.is_success_window_displayed(wait), (
-            f"После оформления заказа ({name} {surname}, вход через кнопку «{entry_point}») "
+            f"После оформления заказа ({name} {surname}, вход через кнопку «Заказать» сверху) "
             f"не появилось окно «Заказ оформлен»"
         )
+   
 
         # Проверка 2: логотип «Самоката» ведёт на главную страницу
-        main_page.click_samokat_logo(wait)
+    def test_click_samokat_logo(self, driver, wait):
+        order_page = OrderPage(driver)
+        order_page.open()
+        order_page.click_samokat_logo(wait)
         assert wait.until(EC.url_to_be(MainPage.URL)), (
             "Клик по логотипу «Самоката» не вернул на главную страницу"
         )
 
         # Проверка 3: логотип Яндекса открывает Дзен в новом окне
+    def test_click_yandex_logo(self, driver, wait):
+        main_page = MainPage(driver)
+        main_page.open()
         original_window = driver.current_window_handle
         main_page.click_yandex_logo(wait)
 
@@ -67,3 +73,13 @@ class TestOrderFlow:
         assert wait.until(EC.url_contains("dzen")), (
             "После клика по логотипу Яндекса в новом окне не открылась страница Дзена"
         )
+
+        @allure.title("Вход в окно ввода персональных данных через кнопку «Заказать» посередине страницы")
+        def test_order_created_mid_button(self, driver, wait):
+            main_page = MainPage(driver)
+                
+            # Точка входа: кнопка «Заказать» посередине страницы
+            main_page.click_order_button_middle(wait)
+            main_page.open()
+            element = wait.until(EC.visibility_of_element_located(OrderPageLocators.HEAD_FORM))
+            assert 'Для кого самокат' in element.text, f"Не найден текст 'Для кого самокат'"

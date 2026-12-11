@@ -11,11 +11,12 @@ class OrderPageLocators:
  # Первый шаг формы: «Данные заказчика самаката»
     NAME_INPUT = (By.XPATH, "//input[@placeholder = '* Имя']")
     SURNAME_INPUT = (By.XPATH, "//input[@placeholder = '* Фамилия']")
-    ADRESS_INPUT = (By.XPATH, "//input[@placeholder = '* Адрес: куда привезти заказ']")
+    ADDRESS_INPUT = (By.XPATH, "//input[@placeholder = '* Адрес: куда привезти заказ']")
     STATION_INPUT = (By.XPATH, "//input[@placeholder = '* Станция метро']")
     PHONE_INPUT = (By.XPATH, "//input[@placeholder = '* Телефон: на него позвонит курьер']")
     NEXT_BUTTON = (By.XPATH, "//button[text()='Далее']")
-
+    HEAD_FORM = (By.XPATH, "//div[contains(@class, 'Order_Header__BZXOb')]")
+    
  # Подсказка в выпадающем списке станций метро (value: название станции)
     METRO_SUGGESTION = (By.XPATH, "//div[contains(@class, 'Order_Metro')]//li[contains(., '{value}')]")
   #  STATION_CHOICE = (By.XPATH, "//button[contains(@class, 'Order_SelectOption')][.//div[normalize-space()='Красные Ворота']]")
