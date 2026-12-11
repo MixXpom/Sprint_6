@@ -16,9 +16,9 @@ class MainPage:
     def click_order_button(self, entry_point, wait):
         """Кликает по кнопке «Заказать» в точке входа top или bottom."""
         if entry_point == "top":
-            locator = MainPageLocators.ORDER_BUTTON_TOP
+            locator = MainPageLocators.BLOCK_HEADER_ORDER
         else:
-            locator = MainPageLocators.ORDER_BUTTON_BOTTOM
+            locator = MainPageLocators.BUTTON_ORDER
         button = wait.until(EC.element_to_be_clickable(locator))
         self.driver.execute_script(
             "arguments[0].scrollIntoView({block: 'center'});", button

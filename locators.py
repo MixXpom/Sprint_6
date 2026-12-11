@@ -1,5 +1,7 @@
+from selenium.webdriver.common.by import By
+
 class FaqPageLocators: 
-    
+
     button_kuki = (By.XPATH, "//button[@class='App_CookieButton__3cvqF' and text()='да все привыкли']")
         
         # создай локатор для поля опросов и ответов

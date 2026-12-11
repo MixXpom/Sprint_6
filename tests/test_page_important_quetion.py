@@ -1,10 +1,10 @@
 import allure
 
 from data.important_quetion_data import QUESTIONS, EXPECTED_ANSWERS
-from pages.page_main_and_important_question import ImportantQuestionPage
+from pages.page_main_and_important_quetion import ImportantQuestionPage
 
 
-class TekstImportantQuestion:
+class TestFAQTekst:
 
     @allure.title("FAQ: вопрос «{}» открывает свой ответ".format(QUESTIONS[0]))
     def test_faq_question_cost(self, driver, wait):
