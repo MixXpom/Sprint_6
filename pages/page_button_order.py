@@ -40,10 +40,10 @@ class MainPage:
 
     @allure.step("Клик по логотипу «Самокат»")
     def click_samokat_logo(self, wait):
-        logo = wait.until(EC.element_to_be_clickable(MainPageLocators.SAMOKAT_LOGO))
+        logo = wait.until(EC.element_to_be_clickable(MainPageLocators.BUTTON_CAMOKAT))
         logo.click()
 
     @allure.step("Клик по логотипу Яндекса")
     def click_yandex_logo(self, wait):
-        logo = wait.until(EC.element_to_be_clickable(MainPageLocators.YANDEX_LOGO))
+        logo = wait.until(EC.element_to_be_clickable(MainPageLocators.BUTTON_YANDEX))
         logo.click()

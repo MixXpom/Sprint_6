@@ -1,12 +1,14 @@
 import allure
+import time
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.keys import Keys
 from locators import OrderPageLocators
 from urls import URL_ORDER
 
 
 class OrderPage:
     URL = URL_ORDER
-    
+
     def __init__(self, driver):
         self.driver = driver
 
@@ -24,19 +26,22 @@ class OrderPage:
 
     def fill_address(self, value):
         self.driver.find_element(*OrderPageLocators.ADDRESS_INPUT).send_keys(value)
+   
+    @allure.step("Выбрать станцию метро «{value}» через клавиатуру")
+    def select_metro(self, value, wait):
+        """Вводит станцию и выбирает первую подсказку клавишами стрелка-вниз + Enter."""
+        field = wait.until(EC.element_to_be_clickable(OrderPageLocators.STATION_INPUT))
+        field.clear()
+        field.send_keys(value)
+        # Ждём, что список подсказок действительно открылся
+        wait.until(EC.visibility_of_element_located(OrderPageLocators.METRO_SUGGESTIONS_LIST))
+        time.sleep(0.3)
+        field.send_keys(Keys.ARROW_DOWN)
+        field.send_keys(Keys.ENTER)
+
 
     def fill_phone(self, value):
-        self.driver.find_element(*OrderPageLocators.PHONE_INPUT).send_keys(value)
-
-    def select_metro(self, value, wait):
-        """Вводит станцию и выбирает её из выпадающего списка подсказок."""
-        field = wait.until(EC.element_to_be_clickable(OrderPageLocators.STATION_INPUT))
-        field.send_keys(value)
-        suggestion = (
-            OrderPageLocators.METRO_SUGGESTION[0],
-            OrderPageLocators.METRO_SUGGESTION[1].format(value=value),
-        )
-        wait.until(EC.visibility_of_element_located(suggestion)).click()
+            self.driver.find_element(*OrderPageLocators.PHONE_INPUT).send_keys(value)
 
     def click_next_button(self, wait):
         wait.until(EC.element_to_be_clickable(OrderPageLocators.NEXT_BUTTON)).click()

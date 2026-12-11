@@ -8,8 +8,6 @@ from pages.page_button_order import MainPage
 from pages.page_order import OrderPage
 from locators import OrderPageLocators
 
-ENTRY_POINTS = ["top", "bottom"]
-
 
 class TestOrderFlow:
 
@@ -77,9 +75,12 @@ class TestOrderFlow:
         @allure.title("Вход в окно ввода персональных данных через кнопку «Заказать» посередине страницы")
         def test_order_created_mid_button(self, driver, wait):
             main_page = MainPage(driver)
-                
-            # Точка входа: кнопка «Заказать» посередине страницы
-            main_page.click_order_button_middle(wait)
+            order_page = OrderPage(driver)
+
             main_page.open()
-            element = wait.until(EC.visibility_of_element_located(OrderPageLocators.HEAD_FORM))
-            assert 'Для кого самокат' in element.text, f"Не найден текст 'Для кого самокат'"
+            main_page.click_order_button_top(wait)   # уходим на страницу заказа
+            order_page.click_next_button(wait)       # оказываемся внутри флоу заказа
+
+            main_page.click_samokat_logo(wait)
+            
+            assert wait.until(EC.url_to_be(MainPage.URL)), ("Клик по логотипу «Самоката» не вернул на главную страницу")

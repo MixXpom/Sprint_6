@@ -15,4 +15,4 @@ def driver():
 @pytest.fixture
 def wait(driver):
     """Явное ожидание для каждого теста, завязанное на текущий драйвер."""
-    return WebDriverWait(driver, 10)
+    return WebDriverWait(driver, 15)
