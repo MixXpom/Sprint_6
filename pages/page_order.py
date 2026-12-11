@@ -2,6 +2,7 @@ import allure
 import time
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
+from selenium.common.exceptions import TimeoutException
 from locators import OrderPageLocators
 from urls import URL_ORDER
 
@@ -68,23 +69,53 @@ class OrderPage:
         )
         wait.until(EC.element_to_be_clickable(option)).click()
 
-    def select_color(self, color, wait):
-        checkbox = (
-            OrderPageLocators.COLOR_CHECKBOX[0],
-            OrderPageLocators.COLOR_CHECKBOX[1].format(color=color),
+    @allure.step("Выбрать цвет самоката: {color_id}")
+    def select_color(self, color_id, wait):
+        """
+        color_id: 'black' или 'grey' — это значение атрибута for у label и id у input.
+        """
+        # 1. Локатор на видимый label (кликабельная зона)
+        label_locator = (
+            OrderPageLocators.COLOR_LABEL_BY_ID[0],
+            OrderPageLocators.COLOR_LABEL_BY_ID[1].format(color_id=color_id),
         )
-        element = wait.until(EC.element_to_be_clickable(checkbox))
-        if not element.is_selected():
-            element.click()
+
+        # 2. Ждём и кликаем по label (как делает пользователь)
+        try:
+            label_element = wait.until(EC.element_to_be_clickable(label_locator))
+            label_element.click()
+        except TimeoutException:
+            raise AssertionError(
+                f"Не удалось найти кликабельный label для цвета '{color_id}'. "
+                "Проверь, что страница загружена и элемент виден."
+            )
+        
 
     def fill_comment(self, value):
         self.driver.find_element(*OrderPageLocators.COMMENT_INPUT).send_keys(value)
 
     def click_order_button(self, wait):
-        wait.until(EC.element_to_be_clickable(OrderPageLocators.ORDER_BUTTON)).click()
+        element = wait.until(EC.element_to_be_clickable(OrderPageLocators.ORDER_BUTTON))
+        element.click()
 
+
+    @allure.step("Подтвердить заказ кнопкой «Да»")
     def confirm_order(self, wait):
-        wait.until(EC.element_to_be_clickable(OrderPageLocators.CONFIRM_YES_BUTTON)).click()
+        # 1. Ждём появления модального окна (заголовка).
+        # Если заголовка нет — кнопки точно не будет.
+        wait.until(EC.visibility_of_element_located(OrderPageLocators.ORDER_SUCCESS_HEADER))
+
+        # 2. Ждём, пока кнопка станет кликабельна (не перекрыта оверлеем)
+        button = wait.until(EC.element_to_be_clickable(OrderPageLocators.CONFIRM_YES_BUTTON))
+
+        allure.attach(
+            self.driver.get_screenshot_as_png(),
+            name="Перед кликом «Да»",
+            attachment_type=allure.attachment_type.PNG,
+        )
+        button.click()
+        # 3. Проверяем, что модалка закрылась (позитивная проверка результата)
+        wait.until(EC.invisibility_of_element_located(OrderPageLocators.SUCCESS_WINDOW))
 
     def is_success_window_displayed(self, wait):
         window = wait.until(

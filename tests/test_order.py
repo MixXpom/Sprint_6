@@ -3,7 +3,7 @@ import pytest
 from selenium.webdriver.support import expected_conditions as EC
 
 from data.user_data import USERS
-from data.order_data import RENT_DATE, RENT_PERIOD, SCOOTER_COLOR, COMMENT
+from data.order_data import RENT_DATE, RENT_PERIOD, SCOOTER_COLOR_ID, COMMENT
 from pages.page_button_order import MainPage
 from pages.page_order import OrderPage
 from locators import OrderPageLocators
@@ -36,7 +36,7 @@ class TestOrderFlow:
         # Шаг 2: «Про аренду»
         order_page.fill_rent_date(RENT_DATE, wait)
         order_page.select_rent_period(RENT_PERIOD, wait)
-        order_page.select_color(SCOOTER_COLOR, wait)
+        order_page.select_color(SCOOTER_COLOR_ID, wait)
         order_page.fill_comment(COMMENT)
         order_page.click_order_button(wait)
         order_page.confirm_order(wait)

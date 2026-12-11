@@ -30,12 +30,12 @@ class OrderPageLocators:
     RENT_PERIOD_FIELD = (By.XPATH, "//div[contains(@class, 'Dropdown-root')]")  # выпадающий список срока
 
     RENT_PERIOD_OPTION = (By.XPATH, "//div[@role='option' and text()='{period}']")
-    COLOR_CHECKBOX = (By.XPATH, "//div[contains(@class,'Checkbox_Label') and normalize-space(text())='{color}']",)
+    COLOR_LABEL_BY_ID = (By.XPATH, "//label[@for='{color_id}']")
+    #COLOR_CHECKBOX = (By.XPATH, "//div[contains(@class,'Checkbox_Label') and normalize-space(text())='{color}']")
     COMMENT_INPUT = (By.XPATH, "//input[@placeholder='Комментарий для курьера']")
-    ORDER_BUTTON = (By.XPATH, "//div[contains(@class, 'Order_Modal')]//button[text()='Заказать' and not(@disabled)]")
-
+    ORDER_BUTTON_IN_CONTAINER = (By.CSS_SELECTOR, ".Order_Buttons__1xGrp button[normalize-space(text())='Заказать']")
     # Подтверждение заказа
-    CONFIRM_YES_BUTTON = (By.XPATH, "//button[text()='Да']")
+    CONFIRM_YES_BUTTON = (By.XPATH, "//button[normalize-space(text())='Да']")
     SUCCESS_WINDOW = (By.XPATH, "//div[contains(@class, 'Order_Modal')]//div[text()='Заказ оформлен']")
 
 class MainPageLocators:

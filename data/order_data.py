@@ -2,5 +2,5 @@
 
 RENT_DATE = "15.12.2026"
 RENT_PERIOD = "сутки"
-SCOOTER_COLOR = "чёрный жемчуг"
+SCOOTER_COLOR_ID = "black"       # для «чёрный жемчуг»
 COMMENT = "Позвонить за полчаса до доставки"
