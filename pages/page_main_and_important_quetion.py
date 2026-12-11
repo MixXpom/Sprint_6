@@ -39,8 +39,8 @@ class ImportantQuestionPage:
         """Кликает по стрелочке вопроса с порядковым номером index (0–7)."""
         self.scroll_to_element(FaqPageLocators.FAQ_HEADING)
         locator = (
-            FaqPageLocators.QUESTION_BUTTON[0],
-            FaqPageLocators.QUESTION_BUTTON[1].format(index=index),
+            FaqPageLocators.BUTTON_QUESTION[0],
+            FaqPageLocators.BUTTON_QUESTION[1].format(index=index),
         )
         button = wait.until(EC.element_to_be_clickable(locator))
         button.click()
@@ -48,8 +48,8 @@ class ImportantQuestionPage:
     def get_answer_text(self, index, wait):
         """Возвращает текст ответа вопроса с номером index после раскрытия."""
         locator = (
-            FaqPageLocators.ANSWER_PANEL[0],
-            FaqPageLocators.ANSWER_PANEL[1].format(index=index),
+            FaqPageLocators.TEXT_ANSWER[0],
+            FaqPageLocators.TEXT_ANSWER[1].format(index=index),
         )
         panel = wait.until(EC.visibility_of_element_located(locator))
         return panel.text

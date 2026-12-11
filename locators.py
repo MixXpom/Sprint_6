@@ -3,7 +3,7 @@ from selenium.webdriver.common.by import By
 class FaqPageLocators: 
         # создай локатор для поля опросов и ответов
     FAQ_HEADING = (By.XPATH, "//div[@class='Home_SubHeader__zwi_E' and text()='Вопросы о важном']")
-    BUTTON_QUESTION_ = (By.ID, "accordion__heading-{index}")
+    BUTTON_QUESTION = (By.ID, "accordion__heading-{index}")
     TEXT_ANSWER = (By.ID, "accordion__panel-{index}")
      
 class OrderPageLocators:

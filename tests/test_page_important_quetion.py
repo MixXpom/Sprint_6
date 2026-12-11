@@ -71,7 +71,8 @@ class TestFAQTekst:
         faq_page = ImportantQuestionPage(driver)
         faq_page.open()
         faq_page.wait_for_faq(wait)
-
+        faq_page.scroll_to_element(FaqPageLocators.FAQ_HEADING)
+        visible = faq_page.is_element_visible_in_viewport(FaqPageLocators.FAQ_HEADING, wait)
         faq_page.click_question(3, wait)
         answer = faq_page.get_answer_text(3, wait)
 
@@ -86,7 +87,8 @@ class TestFAQTekst:
         faq_page = ImportantQuestionPage(driver)
         faq_page.open()
         faq_page.wait_for_faq(wait)
-
+        faq_page.scroll_to_element(FaqPageLocators.FAQ_HEADING)
+        visible = faq_page.is_element_visible_in_viewport(FaqPageLocators.FAQ_HEADING, wait)
         faq_page.click_question(4, wait)
         answer = faq_page.get_answer_text(4, wait)
 
@@ -101,7 +103,8 @@ class TestFAQTekst:
         faq_page = ImportantQuestionPage(driver)
         faq_page.open()
         faq_page.wait_for_faq(wait)
-
+        faq_page.scroll_to_element(FaqPageLocators.FAQ_HEADING)
+        visible = faq_page.is_element_visible_in_viewport(FaqPageLocators.FAQ_HEADING, wait)
         faq_page.click_question(5, wait)
         answer = faq_page.get_answer_text(5, wait)
 
@@ -116,7 +119,8 @@ class TestFAQTekst:
         faq_page = ImportantQuestionPage(driver)
         faq_page.open()
         faq_page.wait_for_faq(wait)
-
+        faq_page.scroll_to_element(FaqPageLocators.FAQ_HEADING)
+        visible = faq_page.is_element_visible_in_viewport(FaqPageLocators.FAQ_HEADING, wait)
         faq_page.click_question(6, wait)
         answer = faq_page.get_answer_text(6, wait)
 
@@ -131,7 +135,8 @@ class TestFAQTekst:
         faq_page = ImportantQuestionPage(driver)
         faq_page.open()
         faq_page.wait_for_faq(wait)
-
+        faq_page.scroll_to_element(FaqPageLocators.FAQ_HEADING)
+        visible = faq_page.is_element_visible_in_viewport(FaqPageLocators.FAQ_HEADING, wait)
         faq_page.click_question(7, wait)
         answer = faq_page.get_answer_text(7, wait)
 
