@@ -43,4 +43,4 @@ class MainPageLocators:
     BUTTON_CAMOKAT = (By.XPATH, "//a[@class = 'Header_LogoScooter__3lsAR']")
     BUTTON_YANDEX = (By.XPATH, "//a[@class = 'Header_LogoYandex__3TSOI']")
     BLOCK_HEADER_ORDER = (By.XPATH, "//button[@class = 'Button_Button__ra12g']")
-    
+    BUTTON_ORDER_MIDDLE = (By.XPATH, "//div[contains(@class, 'Order_Buttons')]//button[normalize-space(text())='Заказать']")

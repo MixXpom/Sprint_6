@@ -1,120 +1,85 @@
 import allure
 import time
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import TimeoutException
-from locators import OrderPageLocators
-from urls import URL_ORDER
+from pages.base_page import BasePage
+from locators.locators import OrderPageLocators
 
 
-class OrderPage:
-    URL = URL_ORDER
+class OrderPage(BasePage):
 
-    def __init__(self, driver):
-        self.driver = driver
+    @allure.step("Ввести имя")
+    def fill_name(self, name: str):
+        self.find_element(*OrderPageLocators.NAME_INPUT).send_keys(name)
 
-    @allure.step("Открыть страницу заказов")
-    def open(self):
-            self.driver.get(self.URL)
+    @allure.step("Ввести фамилию")
+    def fill_surname(self, surname: str):
+        self.find_element(OrderPageLocators.SURNAME_INPUT).send_keys(surname)
 
-    # Шаг 1: «Для кого самокат»
-    @allure.step("Вводит значение Имени «{value}»")
-    def fill_name(self, value):
-        self.driver.find_element(*OrderPageLocators.NAME_INPUT).send_keys(value)
-    
-    @allure.step("Вводит значение Фамилии «{value}»")
-    def fill_surname(self, value):
-        self.driver.find_element(*OrderPageLocators.SURNAME_INPUT).send_keys(value)
+    @allure.step("Ввести адрес")
+    def fill_address(self, address: str):
+        self.find_element(OrderPageLocators.ADDRESS_INPUT).send_keys(address)
 
-    @allure.step("Вводит значение Адрес доставки «{value}»")
-    def fill_address(self, value):
-        self.driver.find_element(*OrderPageLocators.ADDRESS_INPUT).send_keys(value)
-   
-    @allure.step("Выбрать станцию метро «{value}» через клавиатуру")
-    def select_metro(self, value, wait):
-        """Вводит станцию и выбирает первую подсказку клавишами стрелка-вниз + Enter."""
-        field = wait.until(EC.element_to_be_clickable(OrderPageLocators.STATION_INPUT))
-        field.clear()
-        field.send_keys(value)
-        # Ждём, что список подсказок действительно открылся
-        wait.until(EC.visibility_of_element_located(OrderPageLocators.METRO_SUGGESTIONS_LIST))
-        time.sleep(0.3)
-        field.send_keys(Keys.ARROW_DOWN)
-        field.send_keys(Keys.ENTER)
-
-    @allure.step("Вводит значение номера телефона «{value}»")
-    def fill_phone(self, value):
-            self.driver.find_element(*OrderPageLocators.PHONE_INPUT).send_keys(value)
-
-    @allure.step("Нажимает на кнопку Далее")
-    def click_next_button(self, wait):
-        wait.until(EC.element_to_be_clickable(OrderPageLocators.NEXT_BUTTON)).click()
-
-    # Шаг 2: «Про аренду»
-    @allure.step("Вводит значение даты аренда «{value}»")
-    def fill_rent_date(self, value, wait):
-        field = wait.until(EC.element_to_be_clickable(OrderPageLocators.RENT_DATE_INPUT))
-        field.clear()
-        field.send_keys(value)
-
-        # Даём календарю открыться и «усесться» после рендера
-        time.sleep(0.3)
-
-        # Закрываем календарь: без этого он перекрывает dropdown «Срок аренды»,
-        # и следующий клик падает с element click intercepted
-        field.send_keys(Keys.ESCAPE)
-
-    @allure.step("Выбирает вариант длительности.")    
-    def select_rent_period(self, period, wait):
-        wait.until(EC.element_to_be_clickable(OrderPageLocators.RENT_PERIOD_FIELD)).click()
-        option = (
-            OrderPageLocators.RENT_PERIOD_OPTION[0],
-            OrderPageLocators.RENT_PERIOD_OPTION[1].format(period=period),
-        )
-        wait.until(EC.element_to_be_clickable(option)).click()
-
-    @allure.step("Выбрать цвет самоката: {color_id}")
-    def select_color(self, color_id, wait):
-        """
-        color_id: 'black' или 'grey' — это значение атрибута for у label и id у input.
-        """
-        # 1. Локатор на видимый label (кликабельная зона)
-        label_locator = (
-            OrderPageLocators.COLOR_LABEL_BY_ID[0],
-            OrderPageLocators.COLOR_LABEL_BY_ID[1].format(color_id=color_id),
-        )
-
-        # 2. Ждём и кликаем по label (как делает пользователь)
-        try:
-            label_element = wait.until(EC.element_to_be_clickable(label_locator))
-            label_element.click()
-        except TimeoutException:
-            raise AssertionError(
-                f"Не удалось найти кликабельный label для цвета '{color_id}'. "
-                "Проверь, что страница загружена и элемент виден."
-            )
+    @allure.step("Выбрать станцию метро (через ввод и клик по подсказке)")
+    def select_metro(self, metro_text: str, wait):
+        input_field = self.find_element(OrderPageLocators.STATION_INPUT)
+        input_field.click()
+        input_field.send_keys(metro_text)
         
-    @allure.step("Вводит комментраий для курьера")
-    def fill_comment(self, value):
-        self.driver.find_element(*OrderPageLocators.COMMENT_INPUT).send_keys(value)
+        # Ждём появления списка подсказок
+        suggestion_locator = (OrderPageLocators.METRO_SUGGESTION[0], OrderPageLocators.METRO_SUGGESTION[1].format(value=metro_text))
+        suggestion = wait.until(lambda d: self.driver.find_elements(*suggestion_locator))
+        
+        if suggestion:
+            suggestion[0].click()
+        else:
+            # Если подсказка не появилась, можно попробовать нажать Enter
+            input_field.submit()
 
-    @allure.step("Нажимает на кнопку Заказать")
+    @allure.step("Ввести телефон")
+    def fill_phone(self, phone: str):
+        self.find_element(OrderPageLocators.PHONE_INPUT).send_keys(phone)
+
+    @allure.step("Нажать кнопку «Далее»")
+    def click_next_button(self):
+        self.click_element(OrderPageLocators.NEXT_BUTTON)
+
+    @allure.step("Заполнить дату аренды")
+    def fill_rent_date(self, date_str: str, wait):
+        date_input = self.find_element(OrderPageLocators.RENT_DATE_INPUT)
+        date_input.clear()
+        date_input.send_keys(date_str)
+
+    @allure.step("Выбрать срок аренды")
+    def select_rent_period(self, period_text: str, wait):
+        dropdown = self.find_element(OrderPageLocators.RENT_PERIOD_FIELD)
+        dropdown.click()
+        option_locator = (OrderPageLocators.RENT_PERIOD_OPTION[0], OrderPageLocators.RENT_PERIOD_OPTION[1].format(period=period_text))
+        option = wait.until(EC.element_to_be_clickable(option_locator))
+        option.click()
+
+    @allure.step("Выбрать цвет самоката")
+    def select_color(self, color_id: str, wait):
+        color_label_locator = (OrderPageLocators.COLOR_LABEL_BY_ID[0], OrderPageLocators.COLOR_LABEL_BY_ID[1].format(color_id=color_id))
+        label = wait.until(EC.element_to_be_clickable(color_label_locator))
+        label.click()
+
+    @allure.step("Ввести комментарий для курьера")
+    def fill_comment(self, comment: str):
+        self.find_element(OrderPageLocators.COMMENT_INPUT).send_keys(comment)
+
+    @allure.step("Нажать кнопку «Заказать»")
     def click_order_button(self, wait):
-        element = wait.until(EC.element_to_be_clickable(OrderPageLocators.ORDER_BUTTON_IN_CONTAINER))
-        element.click()
-
+        self.click_element(OrderPageLocators.ORDER_BUTTON_IN_CONTAINER)
 
     @allure.step("Подтвердить заказ кнопкой «Да»")
     def confirm_order(self, wait):
-        #Ждём, пока кнопка станет кликабельна (не перекрыта оверлеем)
-        button = wait.until(EC.element_to_be_clickable(OrderPageLocators.CONFIRM_YES_BUTTON))
-        button.click()
-        # Проверяем, что модалка закрылась (позитивная проверка результата)
-        wait.until(EC.invisibility_of_element_located(OrderPageLocators.ORDER_SUCCESS_HEADER))
+        confirm_btn = wait.until(EC.element_to_be_clickable(OrderPageLocators.CONFIRM_YES_BUTTON))
+        confirm_btn.click()
 
-    @allure.step("Проверить, что окно успеха отображено на экране")
-    def is_success_window_displayed(self, wait):
-        window = wait.until(
-            EC.visibility_of_element_located(OrderPageLocators.SUCCESS_WINDOW)
-        )
-        return window.is_displayed()
+    @allure.step("Проверить, что окно «Заказ оформлен» отображено")
+    def is_success_window_displayed(self, wait) -> bool:
+        try:
+            self.find_visible_element(OrderPageLocators.SUCCESS_WINDOW)
+            return True
+        except TimeoutException:
+            return False
