@@ -18,13 +18,15 @@ class OrderPage:
             self.driver.get(self.URL)
 
     # Шаг 1: «Для кого самокат»
-
+    @allure.step("Вводит значение Имени «{value}»")
     def fill_name(self, value):
         self.driver.find_element(*OrderPageLocators.NAME_INPUT).send_keys(value)
-
+    
+    @allure.step("Вводит значение Фамилии «{value}»")
     def fill_surname(self, value):
         self.driver.find_element(*OrderPageLocators.SURNAME_INPUT).send_keys(value)
 
+    @allure.step("Вводит значение Адрес доставки «{value}»")
     def fill_address(self, value):
         self.driver.find_element(*OrderPageLocators.ADDRESS_INPUT).send_keys(value)
    
@@ -40,15 +42,16 @@ class OrderPage:
         field.send_keys(Keys.ARROW_DOWN)
         field.send_keys(Keys.ENTER)
 
-
+    @allure.step("Вводит значение номера телефона «{value}»")
     def fill_phone(self, value):
             self.driver.find_element(*OrderPageLocators.PHONE_INPUT).send_keys(value)
 
+    @allure.step("Нажимает на кнопку Далее")
     def click_next_button(self, wait):
         wait.until(EC.element_to_be_clickable(OrderPageLocators.NEXT_BUTTON)).click()
 
     # Шаг 2: «Про аренду»
-
+    @allure.step("Вводит значение даты аренда «{value}»")
     def fill_rent_date(self, value, wait):
         field = wait.until(EC.element_to_be_clickable(OrderPageLocators.RENT_DATE_INPUT))
         field.clear()
@@ -60,7 +63,8 @@ class OrderPage:
         # Закрываем календарь: без этого он перекрывает dropdown «Срок аренды»,
         # и следующий клик падает с element click intercepted
         field.send_keys(Keys.ESCAPE)
-        
+
+    @allure.step("Выбирает вариант длительности.")    
     def select_rent_period(self, period, wait):
         wait.until(EC.element_to_be_clickable(OrderPageLocators.RENT_PERIOD_FIELD)).click()
         option = (
@@ -90,10 +94,11 @@ class OrderPage:
                 "Проверь, что страница загружена и элемент виден."
             )
         
-
+    @allure.step("Вводит комментраий для курьера")
     def fill_comment(self, value):
         self.driver.find_element(*OrderPageLocators.COMMENT_INPUT).send_keys(value)
 
+    @allure.step("Нажимает на кнопку Заказать")
     def click_order_button(self, wait):
         element = wait.until(EC.element_to_be_clickable(OrderPageLocators.ORDER_BUTTON_IN_CONTAINER))
         element.click()
@@ -107,6 +112,7 @@ class OrderPage:
         # Проверяем, что модалка закрылась (позитивная проверка результата)
         wait.until(EC.invisibility_of_element_located(OrderPageLocators.ORDER_SUCCESS_HEADER))
 
+    @allure.step("Проверить, что окно успеха отображено на экране")
     def is_success_window_displayed(self, wait):
         window = wait.until(
             EC.visibility_of_element_located(OrderPageLocators.SUCCESS_WINDOW)

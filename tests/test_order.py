@@ -48,7 +48,7 @@ class TestOrderFlow:
         )
    
 
-        # Проверка 2: логотип «Самоката» ведёт на главную страницу
+    @allure.step("Проверка перехода на главную страницу при нажатии логотипа «Самоката»")
     def test_click_samokat_logo(self, driver, wait):
         main_page = MainPage(driver)
         order_page = OrderPage(driver)
@@ -60,7 +60,7 @@ class TestOrderFlow:
         main_page.click_samokat_logo(wait)
         assert wait.until(EC.url_to_be(MainPage.URL)), ("Клик по логотипу «Самоката» не вернул на главную страницу")
 
-        # Проверка 3: логотип Яндекса открывает Дзен в новом окне
+    @allure.step("Проверка перехода на Дзен в новом окне при нажатии логотипа Яндекса") 
     def test_click_yandex_logo(self, driver, wait):
         main_page = MainPage(driver)
         main_page.open()
