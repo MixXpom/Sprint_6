@@ -4,7 +4,7 @@ from locators.locators import FaqPageLocators
 
 
 # Класс главной страницы и раздела «Вопросы о важном»
-class ImportantQuestionPage:
+class ImportantQuestionPage(BasePage):
 
     @allure.step("Ожидаем появления раздела «Вопросы о важном»")
     def wait_for_faq(self):

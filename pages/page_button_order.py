@@ -1,10 +1,10 @@
 import allure
-rom pages.base_page import BasePage
+from pages.base_page import BasePage
 from locators.locators import MainPageLocators
 from urls import URL_MAIN
 
 
-class MainPage:
+class MainPage(BasePage):
     URL = URL_MAIN
 
     @allure.step("Открыть главную страницу")
