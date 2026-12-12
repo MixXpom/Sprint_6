@@ -95,27 +95,17 @@ class OrderPage:
         self.driver.find_element(*OrderPageLocators.COMMENT_INPUT).send_keys(value)
 
     def click_order_button(self, wait):
-        element = wait.until(EC.element_to_be_clickable(OrderPageLocators.ORDER_BUTTON))
+        element = wait.until(EC.element_to_be_clickable(OrderPageLocators.ORDER_BUTTON_IN_CONTAINER))
         element.click()
 
 
     @allure.step("Подтвердить заказ кнопкой «Да»")
     def confirm_order(self, wait):
-        # 1. Ждём появления модального окна (заголовка).
-        # Если заголовка нет — кнопки точно не будет.
-        wait.until(EC.visibility_of_element_located(OrderPageLocators.ORDER_SUCCESS_HEADER))
-
-        # 2. Ждём, пока кнопка станет кликабельна (не перекрыта оверлеем)
+        #Ждём, пока кнопка станет кликабельна (не перекрыта оверлеем)
         button = wait.until(EC.element_to_be_clickable(OrderPageLocators.CONFIRM_YES_BUTTON))
-
-        allure.attach(
-            self.driver.get_screenshot_as_png(),
-            name="Перед кликом «Да»",
-            attachment_type=allure.attachment_type.PNG,
-        )
         button.click()
-        # 3. Проверяем, что модалка закрылась (позитивная проверка результата)
-        wait.until(EC.invisibility_of_element_located(OrderPageLocators.SUCCESS_WINDOW))
+        # Проверяем, что модалка закрылась (позитивная проверка результата)
+        wait.until(EC.invisibility_of_element_located(OrderPageLocators.ORDER_SUCCESS_HEADER))
 
     def is_success_window_displayed(self, wait):
         window = wait.until(
