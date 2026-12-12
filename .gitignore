@@ -1,0 +1,14 @@
+# Allure
+allure-results/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
