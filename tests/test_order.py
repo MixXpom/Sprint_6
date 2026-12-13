@@ -5,6 +5,7 @@ from pages.page_button_order import MainPage
 from pages.page_order import OrderPage
 from data.user_data import USERS
 from data.order_data import RENT_DATE, RENT_PERIOD, SCOOTER_COLOR_ID, COMMENT
+from locators.locators import OrderPageLocators
 
 @allure.feature("Оформление заказа")
 class TestOrderFlow:

@@ -9,7 +9,7 @@ class OrderPage(BasePage):
 
     @allure.step("Ввести имя")
     def fill_name(self, name: str):
-        self.find_element(*OrderPageLocators.NAME_INPUT).send_keys(name)
+        self.find_element(OrderPageLocators.NAME_INPUT).send_keys(name)
 
     @allure.step("Ввести фамилию")
     def fill_surname(self, surname: str):
@@ -27,7 +27,7 @@ class OrderPage(BasePage):
         
         # Ждём появления списка подсказок
         suggestion_locator = (OrderPageLocators.METRO_SUGGESTION[0], OrderPageLocators.METRO_SUGGESTION[1].format(value=metro_text))
-        suggestion = wait.until(lambda d: self.driver.find_elements(*suggestion_locator))
+        suggestion = wait.until(lambda d: self.driver.find_elements(suggestion_locator))
         
         if suggestion:
             suggestion[0].click()

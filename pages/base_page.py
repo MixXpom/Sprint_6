@@ -1,12 +1,17 @@
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, ElementClickInterceptedException
-
+from urls import URL_MAIN
 
 class BasePage:
+    URL = URL_MAIN
+
     def __init__(self, driver, timeout=10):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
+
+    def open(self):
+        self.driver.get(self.URL)
 
     def find_element(self, locator):
         """locator — кортеж (By, value), как в locators.py"""
