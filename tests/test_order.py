@@ -37,7 +37,7 @@ class TestOrderFlow:
         order_page.click_order_button()
         order_page.confirm_order()
 
-        assert order_page.is_success_window_displayed(wait), (
+        assert order_page.is_success_window_displayed(), (
             f"После оформления заказа ({name} {surname}, вход через кнопку «Заказать» сверху) "
             f"не появилось окно «Заказ оформлен»"
         )

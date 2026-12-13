@@ -10,9 +10,9 @@ class TestFAQ:
     """Тесты для раздела FAQ с параметризацией по вопросам."""
 
     @pytest.fixture(autouse=True)
-    def setup_faq_page(self, driver):
+    def setup_faq_page(self, driver, wait):
         """Автоматически открывает страницу и ждёт появления раздела FAQ перед каждым тестом."""
-        page = ImportantQuestionPage(driver)
+        page = ImportantQuestionPage(driver,wait)
         page.open()
         page.wait_for_faq()  # ждёт видимости заголовка FAQ
         yield page

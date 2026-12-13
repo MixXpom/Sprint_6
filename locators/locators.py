@@ -25,9 +25,18 @@ class OrderPageLocators:
 
     # Второй шаг формы: «Про аренду»
     RENT_DATE_INPUT = (By.XPATH, "//input[@placeholder='* Когда привезти самокат']")
-    RENT_PERIOD_FIELD = (By.XPATH, "//div[contains(@class, 'Dropdown-root')]")  # выпадающий список срока
-    ANY_RENT_PERIOD_OPTION = (By.CSS_SELECTOR, "div[role='option']")
-    RENT_PERIOD_OPTION = (By.XPATH, "//div[@role='option' and text()='{period}']")
+
+    # Если нет placeholder — попробуй: (By.CSS_SELECTOR, ".Dropdown-trigger input")
+
+    RENT_PERIOD_FIELD = (By.CSS_SELECTOR, ".Dropdown-root .Dropdown-control[aria-haspopup='listbox']")
+
+    # ЛЮБОЙ пункт списка (для проверки, что дропдаун открылся)
+    ANY_RENT_PERIOD_OPTION = (By.CSS_SELECTOR, ".Dropdown-option[role='option']")
+
+    # Конкретная опция по тексту
+    RENT_PERIOD_OPTION = (By.XPATH, "//div[contains(@class, 'Dropdown-option') and contains(normalize-space(text()), '{period}')]")
+        #ANY_RENT_PERIOD_OPTION = (By.CSS_SELECTOR, "div[role='option']")
+    #RENT_PERIOD_OPTION = (By.XPATH, "//div[@role='option' and text()='{period}']")
     COLOR_LABEL_BY_ID = (By.XPATH, "//label[@for='{color_id}']")
     COMMENT_INPUT = (By.XPATH, "//input[@placeholder='Комментарий для курьера']")
     ORDER_BUTTON_IN_CONTAINER = (By.XPATH, "//div[contains(@class, 'Order_Buttons')]//button[normalize-space(text())='Заказать']")

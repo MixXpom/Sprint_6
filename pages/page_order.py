@@ -63,53 +63,50 @@ class OrderPage(BasePage):
 
     @allure.step("Заполнить дату аренды")
     def fill_rent_date(self, date_str: str):
-        # Ждём, пока поле станет кликабельным
         date_input = self.wait.until(EC.element_to_be_clickable(OrderPageLocators.RENT_DATE_INPUT))
-        
-        # Скроллим, чтобы точно быть в видимой области
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", date_input)
-        
         date_input.clear()
         date_input.send_keys(date_str)
-        
-        # Закрываем календарь клавишей ESC — это самый стабильный способ
+
+        # Закрываем календарь
         date_input.send_keys(Keys.ESCAPE)
-        
-        # Ждём, что календарь закрылся: либо исчез оверлей, либо следующее поле стало кликабельным.
-        # Здесь берём второй вариант — он проще и не требует лишнего локатора.
-        self.wait.until(EC.element_to_be_clickable(OrderPageLocators.RENT_PERIOD_FIELD))
+
+        # Ждём, что календарь РЕАЛЬНО исчез со страницы
+        self.wait.until(
+            EC.invisibility_of_element_located((By.CSS_SELECTOR, ".react-datepicker")),
+            message="Календарь не закрылся после Escape"
+        )
 
     @allure.step("Выбрать срок аренды")
     def select_rent_period(self, period: str):
-         # 1. Сначала получаем элемент, НЕ кликая по нему
-        dropdown_field = self.wait.until(
-            EC.element_to_be_clickable(OrderPageLocators.RENT_PERIOD_FIELD),
-            message="Поле выбора срока аренды не стало кликабельным"
+        dropdown = self.wait.until(
+        EC.element_to_be_clickable(OrderPageLocators.RENT_PERIOD_FIELD),
+        message="Контрол срока аренды не стал кликабельным"
         )
 
-        # 2. Скроллим и кликаем через JS (защита от перекрытий)
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", dropdown_field)
-        self.driver.execute_script("arguments[0].click();", dropdown_field)
+        # Диагностика: снимок страницы ПЕРЕД кликом
+        Path("debug").mkdir(exist_ok=True)
+        self.driver.save_screenshot("debug/BEFORE_CLICK_RENT_PERIOD.png")
 
-        # 3. Ждём, что список ОТКРЫЛСЯ: появился хотя бы один ВИДИМЫЙ пункт
-        # Используем visibility_of_any_elements_located, чтобы не ловить скрытые элементы
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", dropdown)
+        dropdown.click()  # нативный клик: React-обработчики срабатывают предсказуемо
+
+        # Ждём, что дропдаун открылся
         self.wait.until(
-            EC.visibility_of_any_elements_located(OrderPageLocators.ANY_RENT_PERIOD_OPTION),
-            message="Список опций срока аренды не появился после клика"
+            EC.presence_of_element_located((By.CSS_SELECTOR, ".Dropdown-root.is-open")),
+            message="Список срока аренды не открылся (нет класса is-open). Смотри debug/BEFORE_CLICK_RENT_PERIOD.png"
         )
 
-        # 4. Формируем локатор для нужной опции
         option_locator = (
             OrderPageLocators.RENT_PERIOD_OPTION[0],
             OrderPageLocators.RENT_PERIOD_OPTION[1].format(period=period),
         )
-
-        # 5. Ждём и кликаем на нужную опцию
         option = self.wait.until(
             EC.element_to_be_clickable(option_locator),
             message=f"Опция '{period}' не найдена или не кликабельна"
         )
         option.click()
+
     @allure.step("Выбрать цвет самоката")
     def select_color(self, color_id: str):
         color_label_locator = (
