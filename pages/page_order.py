@@ -3,6 +3,10 @@ import time
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
+
+import os
+from pathlib import Path
 from pages.base_page import BasePage
 from locators.locators import OrderPageLocators
 
@@ -28,16 +32,17 @@ class OrderPage(BasePage):
         input_field.send_keys(metro_text)
         input_field.send_keys(Keys.ARROW_DOWN)
         input_field.send_keys(Keys.ENTER)
-        input_field.send_keys(Keys.ESCAPE)
-       
+        # 5. Клик по тому же полю — гарантированно убирает список подсказок
+        # Это работает даже если Escape не срабатывает
+        input_field.click()
 
     @allure.step("Ввести телефон")
     def fill_phone(self, phone: str):
-       phone_input = self.find_visible_element(OrderPageLocators.PHONE_INPUT)
-
-       # Скроллим элемент в центр экрана, чтобы он точно был видимым и доступным
-       self.driver.execute_script("arguments[0].scrollIntoView({block: 'center', behavior: 'smooth'});", phone_input)
-       phone_input.send_keys(phone)
+        debug_dir = Path("debug")
+        debug_dir.mkdir(exist_ok=True)
+        self.driver.save_screenshot(str(debug_dir / "before_phone.png"))
+        phone_input = self.find_visible_element(OrderPageLocators.PHONE_INPUT)
+        phone_input.send_keys(phone)
 
     @allure.step("Нажать кнопку «Далее»")
     def click_next_button(self):
