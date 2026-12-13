@@ -26,7 +26,7 @@ class OrderPageLocators:
     # Второй шаг формы: «Про аренду»
     RENT_DATE_INPUT = (By.XPATH, "//input[@placeholder='* Когда привезти самокат']")
     RENT_PERIOD_FIELD = (By.XPATH, "//div[contains(@class, 'Dropdown-root')]")  # выпадающий список срока
-
+    ANY_RENT_PERIOD_OPTION = (By.CSS_SELECTOR, "div[role='option']")
     RENT_PERIOD_OPTION = (By.XPATH, "//div[@role='option' and text()='{period}']")
     COLOR_LABEL_BY_ID = (By.XPATH, "//label[@for='{color_id}']")
     COMMENT_INPUT = (By.XPATH, "//input[@placeholder='Комментарий для курьера']")

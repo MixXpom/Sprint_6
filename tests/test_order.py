@@ -17,8 +17,8 @@ class TestOrderFlow:
         ids=["Анна Петрова", "Дмитрий Соколов"],
     )
     def test_order_created_full_flow_top_button(self, driver, wait, name, surname, address, metro, phone):
-        main_page = MainPage(driver)
-        order_page = OrderPage(driver)
+        main_page = MainPage(driver, wait)
+        order_page = OrderPage(driver, wait) 
 
         main_page.open()
         main_page.click_order_button_top()
@@ -30,12 +30,12 @@ class TestOrderFlow:
         order_page.fill_phone(phone)
         order_page.click_next_button()
 
-        order_page.fill_rent_date(RENT_DATE, wait)
-        order_page.select_rent_period(RENT_PERIOD, wait)
-        order_page.select_color(SCOOTER_COLOR_ID, wait)
+        order_page.fill_rent_date(RENT_DATE)
+        order_page.select_rent_period(RENT_PERIOD)
+        order_page.select_color(SCOOTER_COLOR_ID)
         order_page.fill_comment(COMMENT)
-        order_page.click_order_button(wait)
-        order_page.confirm_order(wait)
+        order_page.click_order_button()
+        order_page.confirm_order()
 
         assert order_page.is_success_window_displayed(wait), (
             f"После оформления заказа ({name} {surname}, вход через кнопку «Заказать» сверху) "
@@ -44,8 +44,8 @@ class TestOrderFlow:
 
     @allure.title("Проверка перехода на главную страницу при нажатии логотипа «Самоката»")
     def test_click_samokat_logo(self, driver, wait):
-        main_page = MainPage(driver)
-        order_page = OrderPage(driver)
+        main_page = MainPage(driver, wait)
+        order_page = OrderPage(driver, wait) 
 
         main_page.open()
         main_page.click_order_button_top()
@@ -58,7 +58,7 @@ class TestOrderFlow:
 
     @allure.title("Проверка перехода на Дзен в новом окне при нажатии логотипа Яндекса")
     def test_click_yandex_logo(self, driver, wait):
-        main_page = MainPage(driver)
+        main_page = MainPage(driver, wait)
         main_page.open()
 
         original_window = driver.current_window_handle
@@ -74,7 +74,7 @@ class TestOrderFlow:
 
     @allure.title("Вход в окно ввода персональных данных через кнопку «Заказать» посередине страницы")
     def test_order_created_mid_button(self, driver, wait):
-        main_page = MainPage(driver)
+        main_page = MainPage(driver, wait)
         main_page.open()
         main_page.click_order_button_middle()
 

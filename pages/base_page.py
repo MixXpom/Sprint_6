@@ -6,9 +6,9 @@ from urls import URL_MAIN
 class BasePage:
     URL = URL_MAIN
 
-    def __init__(self, driver, timeout=10):
+    def __init__(self, driver, wait: WebDriverWait):
         self.driver = driver
-        self.wait = WebDriverWait(driver, timeout)
+        self.wait = wait
 
     def open(self):
         self.driver.get(self.URL)
@@ -18,7 +18,7 @@ class BasePage:
         return self.wait.until(EC.presence_of_element_located(locator))
 
     def find_visible_element(self, locator):
-        return self.wait.until(EC.visibility_of_element_located(locator))
+                return self.wait.until(EC.visibility_of_element_located(locator))
 
     def click_element(self, locator, retries=3):
         """Безопасный клик: при ElementClickIntercepted скроллит и повторяет."""

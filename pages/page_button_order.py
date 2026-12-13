@@ -6,6 +6,8 @@ from urls import URL_MAIN
 
 class MainPage(BasePage):
     URL = URL_MAIN
+    def __init__(self, driver, wait):
+        super().__init__(driver, wait) 
 
     @allure.step("Открыть главную страницу")
     def open(self):
