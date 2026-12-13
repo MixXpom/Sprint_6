@@ -1,6 +1,8 @@
 import allure
 import time
 from selenium.common.exceptions import TimeoutException
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 from locators.locators import OrderPageLocators
 
@@ -19,32 +21,30 @@ class OrderPage(BasePage):
     def fill_address(self, address: str):
         self.find_element(OrderPageLocators.ADDRESS_INPUT).send_keys(address)
 
-    @allure.step("Выбрать станцию метро (через ввод и клик по подсказке)")
-    def select_metro(self, metro_text: str, wait):
-        input_field = self.find_element(OrderPageLocators.STATION_INPUT)
+    @allure.step("Выбрать станцию метро")
+    def select_metro(self, metro_text: str):
+        input_field = self.find_visible_element(OrderPageLocators.STATION_INPUT)
         input_field.click()
         input_field.send_keys(metro_text)
-        
-        # Ждём появления списка подсказок
-        suggestion_locator = (OrderPageLocators.METRO_SUGGESTION[0], OrderPageLocators.METRO_SUGGESTION[1].format(value=metro_text))
-        suggestion = wait.until(lambda d: self.driver.find_elements(suggestion_locator))
-        
-        if suggestion:
-            suggestion[0].click()
-        else:
-            # Если подсказка не появилась, можно попробовать нажать Enter
-            input_field.submit()
+        input_field.send_keys(Keys.ARROW_DOWN)
+        input_field.send_keys(Keys.ENTER)
+        input_field.send_keys(Keys.ESCAPE)
+       
 
     @allure.step("Ввести телефон")
     def fill_phone(self, phone: str):
-        self.find_element(OrderPageLocators.PHONE_INPUT).send_keys(phone)
+       phone_input = self.find_visible_element(OrderPageLocators.PHONE_INPUT)
+
+       # Скроллим элемент в центр экрана, чтобы он точно был видимым и доступным
+       self.driver.execute_script("arguments[0].scrollIntoView({block: 'center', behavior: 'smooth'});", phone_input)
+       phone_input.send_keys(phone)
 
     @allure.step("Нажать кнопку «Далее»")
     def click_next_button(self):
         self.click_element(OrderPageLocators.NEXT_BUTTON)
 
     @allure.step("Заполнить дату аренды")
-    def fill_rent_date(self, date_str: str, wait):
+    def fill_rent_date(self, date_str: str):
         date_input = self.find_element(OrderPageLocators.RENT_DATE_INPUT)
         date_input.clear()
         date_input.send_keys(date_str)

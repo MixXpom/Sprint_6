@@ -13,7 +13,7 @@ class OrderPageLocators:
     SURNAME_INPUT = (By.XPATH, "//input[@placeholder = '* Фамилия']")
     ADDRESS_INPUT = (By.XPATH, "//input[@placeholder = '* Адрес: куда привезти заказ']")
     STATION_INPUT = (By.XPATH, "//input[@placeholder = '* Станция метро']")
-    PHONE_INPUT = (By.XPATH, "//input[@placeholder = '* Телефон: на него позвонит курьер']")
+    PHONE_INPUT = (By.XPATH, "//input[contains(@placeholder = '* Телефон: на него позвонит курьер')]")
     NEXT_BUTTON = (By.XPATH, "//button[text()='Далее']")
     HEAD_FORM = (By.XPATH, "//div[contains(@class, 'Order_Header__BZXOb')]")
     PAGE_HEADING = (By.XPATH, "//div[contains(@class,'Order_Header__BZXFe')]")

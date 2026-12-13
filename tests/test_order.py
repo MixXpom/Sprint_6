@@ -26,7 +26,7 @@ class TestOrderFlow:
         order_page.fill_name(name)
         order_page.fill_surname(surname)
         order_page.fill_address(address)
-        order_page.select_metro(metro, wait)
+        order_page.select_metro(metro)
         order_page.fill_phone(phone)
         order_page.click_next_button()
 
