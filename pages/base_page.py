@@ -74,3 +74,7 @@ class BasePage:
     @allure.step("Дождаться исчезновения элемента {locator}")
     def wait_for_invisibility(self, locator, message: str = ""):
         return self.wait.until(EC.invisibility_of_element_located(locator), message=message)
+    
+    @allure.step("Дождаться видимости элемента {locator}")
+    def wait_for_visibility(self, locator, message: str = ""):
+        return self.wait.until(EC.visibility_of_element_located(locator), message=message)
