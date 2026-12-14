@@ -11,7 +11,7 @@ class BasePage:
         self.driver = driver
         self.wait = wait
 
-    @allure.step("Открыть страницу: {url}")
+    @allure.step("Открыть страницу")
     def open(self):
         self.driver.get(self.URL)
 

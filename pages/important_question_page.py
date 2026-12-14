@@ -2,10 +2,9 @@ import allure
 from pages.base_page import BasePage
 from locators.locators import FaqPageLocators
 
-
 # Класс главной страницы и раздела «Вопросы о важном»
 class ImportantQuestionPage(BasePage):
-    
+        
     @allure.step("Проскроллить к разделу «Вопросы о важном»")
     def scroll_to_faq_section(self):
         self.scroll_to_center(self.FAQ_HEADING)
