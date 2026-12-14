@@ -5,7 +5,11 @@ from locators.locators import FaqPageLocators
 
 # Класс главной страницы и раздела «Вопросы о важном»
 class ImportantQuestionPage(BasePage):
-
+    
+    @allure.step("Проскроллить к разделу «Вопросы о важном»")
+    def scroll_to_faq_section(self):
+        self.scroll_to_center(self.FAQ_HEADING)
+    
     @allure.step("Ожидаем появления раздела «Вопросы о важном»")
     def wait_for_faq(self):
         self.find_visible_element(FaqPageLocators.FAQ_HEADING)
@@ -18,7 +22,7 @@ class ImportantQuestionPage(BasePage):
 
     @allure.step("Кликает по стрелочке вопроса с порядковым номером index (0–7)")
     def click_question(self, index: int):
-        # Сначала скроллим к заголовку FAQ
+        # Cкроллим к заголовку FAQ
         self.scroll_to_center(FaqPageLocators.FAQ_HEADING)
         
         # Формируем локатор кнопки вопроса с подстановкой индекса

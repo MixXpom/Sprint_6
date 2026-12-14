@@ -37,10 +37,8 @@ class TestOrderFlow:
         order_page.click_order_button()
         order_page.confirm_order()
 
-        assert order_page.is_success_window_displayed(), (
-            f"После оформления заказа ({name} {surname}, вход через кнопку «Заказать» сверху) "
-            f"не появилось окно «Заказ оформлен»"
-        )
+        assert order_page.is_success_window_displayed(), (f"После оформления заказа ({name} {surname}, вход через кнопку «Заказать» сверху) "
+            f"не появилось окно «Заказ оформлен»")
 
     @allure.title("Проверка перехода на главную страницу при нажатии логотипа «Самоката»")
     def test_click_samokat_logo(self, driver, wait):
@@ -52,9 +50,7 @@ class TestOrderFlow:
         order_page.click_next_button()
         main_page.click_samokat_logo()
 
-        assert wait.until(EC.url_to_be(MainPage.URL)), (
-            "Клик по логотипу «Самоката» не вернул на главную страницу"
-        )
+        assert wait.until(EC.url_to_be(MainPage.URL)), ("Клик по логотипу «Самоката» не вернул на главную страницу")
 
     @allure.title("Проверка перехода на Дзен в новом окне при нажатии логотипа Яндекса")
     def test_click_yandex_logo(self, driver, wait):
@@ -68,9 +64,7 @@ class TestOrderFlow:
         new_window = next(w for w in driver.window_handles if w != original_window)
         driver.switch_to.window(new_window)
 
-        assert wait.until(EC.url_contains("dzen")), (
-            "После клика по логотипу Яндекса в новом окне не открылась страница Дзена"
-        )
+        assert wait.until(EC.url_contains("dzen")), ("После клика по логотипу Яндекса в новом окне не открылась страница Дзена")
 
     @allure.title("Вход в окно ввода персональных данных через кнопку «Заказать» посередине страницы")
     def test_order_created_mid_button(self, driver, wait):
